@@ -1,0 +1,1443 @@
+<div id="cs-noyau">
+  <style>
+    #cs-noyau{--cs-bg:#f7f8fb;--cs-fg:#1c2230;--cs-mut:#5b6476;--cs-acc:#0b6bcb;--cs-bd:#d9dee8;--cs-card:#fff;
+      --cs-ok:#1f8a4c;--cs-warn:#a8650b;--cs-ko:#c0392b;--cs-note:#fff7e6;--cs-note-bd:#f0c36d;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--cs-fg);
+      background:var(--cs-bg);border:1px solid var(--cs-bd);border-radius:12px;padding:16px;max-width:820px;margin:0 auto;line-height:1.4}
+    #cs-noyau *{box-sizing:border-box}
+    #cs-noyau h3{margin:0 0 4px;font-size:1.2rem}
+    #cs-noyau h4{margin:0 0 8px;font-size:1rem}
+    #cs-noyau .cs-mut{color:var(--cs-mut);font-size:.88rem;margin:0 0 12px}
+    #cs-noyau .cs-small{font-size:.82rem;color:var(--cs-mut)}
+    #cs-noyau .cs-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+    #cs-noyau select,#cs-noyau textarea,#cs-noyau input[type=text]{font:inherit;border:1px solid var(--cs-bd);border-radius:8px;padding:8px;background:var(--cs-card);color:inherit}
+    #cs-noyau select{flex:1;min-width:220px}
+    #cs-noyau textarea{width:100%;min-height:80px}
+    #cs-noyau button{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:var(--cs-acc);color:#fff;cursor:pointer}
+    #cs-noyau button.cs-sec{background:transparent;color:var(--cs-acc);border:1px solid var(--cs-acc)}
+    #cs-noyau button.cs-dan{background:transparent;color:var(--cs-ko);border:1px solid var(--cs-ko)}
+    #cs-noyau button.cs-stop{background:var(--cs-ko)}
+    #cs-noyau button.cs-rec{background:var(--cs-ko)}
+    #cs-noyau button:disabled{opacity:.5;cursor:not-allowed}
+    #cs-noyau label{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;cursor:pointer}
+    #cs-noyau .cs-box{background:var(--cs-card);border:1px solid var(--cs-bd);border-radius:8px;padding:12px;margin:0 0 12px}
+    #cs-noyau details.cs-box>summary{cursor:pointer;font-weight:600}
+    #cs-noyau details.cs-box[open]>summary{margin-bottom:10px}
+    #cs-noyau .cs-tests{list-style:none;margin:0;padding:0;font-size:.9rem}
+    #cs-noyau .cs-tests li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed var(--cs-bd)}
+    #cs-noyau .cs-tests li:last-child{border-bottom:0}
+    #cs-noyau .cs-ic{width:1.2em;flex:none;text-align:center;font-weight:700}
+    #cs-noyau .ok .cs-ic{color:var(--cs-ok)} #cs-noyau .warn .cs-ic{color:var(--cs-warn)} #cs-noyau .ko .cs-ic{color:var(--cs-ko)}
+    #cs-noyau .cs-det{color:var(--cs-mut)}
+    #cs-noyau .cs-verdict{margin:10px 0 0;font-weight:600}
+    #cs-noyau .cs-problemes li{padding:6px 0}
+    #cs-noyau .cs-aide{display:block;font-size:.84rem;color:var(--cs-fg);margin-top:2px}
+    #cs-noyau .cs-aide::before{content:"→ ";color:var(--cs-mut)}
+    #cs-noyau .cs-bar{height:6px;background:var(--cs-bd);border-radius:3px;overflow:hidden;margin:6px 0}
+    #cs-noyau .cs-bar>div{height:100%;width:0;background:var(--cs-acc);transition:width .2s}
+    #cs-noyau .cs-status{font-size:.85rem;color:var(--cs-mut);min-height:1.2em}
+    #cs-noyau .cs-kb-list{list-style:none;margin:8px 0 0;padding:0;font-size:.88rem;max-height:160px;overflow-y:auto}
+    #cs-noyau .cs-kb-list li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--cs-bd)}
+    #cs-noyau .cs-kb-list button{padding:0 8px;background:transparent;color:var(--cs-ko);border:0}
+    #cs-noyau .cs-log{background:var(--cs-card);border:1px solid var(--cs-bd);border-radius:8px;padding:10px;height:340px;overflow-y:auto;margin:10px 0}
+    #cs-noyau .cs-msg{margin:0 0 4px;white-space:pre-wrap}
+    #cs-noyau .cs-u{font-weight:600;margin-top:10px}
+    #cs-noyau .cs-src{font-size:.82rem;color:var(--cs-mut);margin:0 0 10px;padding-left:10px;border-left:3px solid var(--cs-bd)}
+    #cs-noyau .cs-src a{color:var(--cs-acc)}
+    #cs-noyau form{display:flex;gap:8px}
+    #cs-noyau form input{flex:1;min-width:0}
+    #cs-noyau .cs-notice{margin:12px 0 0;padding:10px 12px;background:var(--cs-note);border:1px solid var(--cs-note-bd);border-radius:8px;font-size:.86rem}
+    #cs-noyau .cs-hidden{display:none !important}
+    #cs-noyau .cs-skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px;margin:8px 0}
+    #cs-noyau .cs-skill{position:relative}
+    #cs-noyau .cs-skill>button.cs-tog{width:100%;height:100%;text-align:left;background:var(--cs-card);color:var(--cs-fg);border:1px solid var(--cs-bd);padding:8px 26px 8px 10px}
+    #cs-noyau .cs-skill>button.cs-tog[aria-pressed=true]{border-color:var(--cs-acc);box-shadow:inset 0 0 0 2px var(--cs-acc)}
+    #cs-noyau .cs-tog strong{display:block;font-size:.9rem}
+    #cs-noyau .cs-tog span{display:block;font-size:.78rem;color:var(--cs-mut);margin-top:2px}
+    #cs-noyau .cs-tog em{display:block;font-style:normal;font-size:.75rem;font-weight:600;color:var(--cs-acc);margin-top:4px}
+    #cs-noyau .cs-skill>button.cs-del{position:absolute;top:4px;right:4px;padding:0 6px;background:transparent;color:var(--cs-ko);border:0}
+    #cs-noyau .cs-skform input[type=text]{width:100%;margin-bottom:6px}
+    #cs-noyau .cs-cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+    #cs-noyau .cs-cats button{padding:4px 10px;font-size:.82rem;border-radius:999px;background:transparent;color:var(--cs-acc);border:1px solid var(--cs-bd)}
+    #cs-noyau .cs-cats button[aria-pressed=true]{background:var(--cs-acc);color:#fff;border-color:var(--cs-acc)}
+    #cs-noyau .cs-tog small{display:block;font-size:.72rem;color:var(--cs-warn);margin-top:4px}
+    #cs-noyau .cs-calc-ko{color:var(--cs-ko);border-left-color:var(--cs-ko)}
+    #cs-noyau .cs-calc-ok{color:var(--cs-ok);border-left-color:var(--cs-ok)}
+    @media (prefers-color-scheme:dark){#cs-noyau{--cs-bg:#161a22;--cs-fg:#e8ebf2;--cs-mut:#9aa3b5;--cs-bd:#2c3342;--cs-card:#0f1218;--cs-note:#2a2214;--cs-note-bd:#7a5a1e;--cs-acc:#4c9be8}}
+  </style>
+
+  <h3>Noyau IA – fonctionne dans votre navigateur</h3>
+  <p class="cs-mut">Un petit modèle qui raisonne à partir des sources que vous lui donnez. Le calcul se fait sur votre appareil : vos questions ne sont envoyées à aucun serveur d'IA.</p>
+
+  
+  <div class="cs-box">
+    <div class="cs-row">
+      <h4 style="margin:0;flex:1">1. Compatibilité de votre ordinateur</h4>
+      <button id="cs-test" type="button" class="cs-sec" disabled="">Relancer le test</button>
+    </div>
+    <p class="cs-verdict" id="cs-verdict" style="margin-top:0">Vérification automatique en cours…</p>
+    <ul class="cs-tests cs-problemes" id="cs-problemes"></ul>
+    <details id="cs-detail" style="margin-top:6px">
+      <summary class="cs-small" style="cursor:pointer">Voir le détail de tous les tests</summary>
+      <ul class="cs-tests" id="cs-tests" style="margin-top:6px"></ul>
+    </details>
+  </div>
+
+  
+  <div class="cs-box">
+    <h4>2. Choisir et charger le modèle</h4>
+    <div class="cs-row">
+      <select id="cs-model" aria-label="Modèle"><option value="">Vérification en cours…</option></select>
+      <button id="cs-load" type="button">Charger le modèle</button>
+    </div>
+    <div class="cs-bar"><div id="cs-prog"></div></div>
+    <div class="cs-status" id="cs-status">En attente.</div>
+    <div class="cs-row" style="margin-top:8px">
+      <button id="cs-unload" type="button" class="cs-sec" disabled="" title="Libère la mémoire de la carte graphique ; le modèle reste sur le disque">Vider le modèle chargé</button>
+      <button id="cs-delete" type="button" class="cs-dan" disabled="" title="Supprime du disque le modèle sélectionné">Supprimer ce modèle du disque</button>
+      <button id="cs-wipe" type="button" class="cs-dan" title="Modèles, base de connaissances et caches">Tout effacer</button>
+    </div>
+    <div class="cs-small" id="cs-cache"></div>
+  </div>
+
+  
+  <details class="cs-box" open="">
+    <summary>3. Connaissances du noyau</summary>
+    <div class="cs-row">
+      <button id="cs-kb-site" type="button" class="cs-sec">Lire les pages de ce site</button>
+      <label><input type="checkbox" id="cs-kb-shop"/> inclure la boutique</label>
+    </div>
+    <div class="cs-row">
+      <label class="cs-sec" style="border:1px solid var(--cs-acc);color:var(--cs-acc);border-radius:8px;padding:7px 14px">
+        Importer des fichiers
+        <input type="file" id="cs-kb-files" multiple="" accept=".pdf,.docx,.txt,.md,.csv,.html,.htm" style="display:none"/>
+      </label>
+      <span class="cs-small">PDF, Word (.docx), texte, Markdown, CSV, HTML – lus sur votre appareil.</span>
+    </div>
+    <textarea id="cs-kb-text" placeholder="Ou collez ici un texte (procédure, notes, documentation…)"></textarea>
+    <div class="cs-row" style="margin-top:6px">
+      <button id="cs-kb-addtext" type="button" class="cs-sec">Ajouter ce texte</button>
+      <label><input type="checkbox" id="cs-kb-wiki"/> Chercher aussi sur Wikipédia (envoie des mots-clés à Wikipédia)</label>
+    </div>
+    <div class="cs-bar"><div id="cs-kb-prog"></div></div>
+    <div class="cs-status" id="cs-kb-info">Base vide.</div>
+    <ul class="cs-kb-list" id="cs-kb-list"></ul>
+    <div class="cs-row" style="margin-top:6px"><button id="cs-kb-clear" type="button" class="cs-dan">Vider la base</button></div>
+  </details>
+
+  
+  <details class="cs-box" open="">
+    <summary>4. Compétences (skills)</summary>
+    <p class="cs-small" style="margin:0">Chargez jusqu'à 3 compétences : leurs consignes s'ajoutent à celles du noyau. Moins il y en a, mieux un petit modèle les suit.</p>
+    <div class="cs-cats" id="cs-sk-cats" role="group" aria-label="Catégories"></div>
+    <p class="cs-small cs-hidden" id="cs-sk-pro" style="margin:6px 0 0"></p>
+    <div class="cs-skills" id="cs-sk-list"></div>
+    <div class="cs-row">
+      <span id="cs-sk-info" class="cs-small" style="flex:1"></span>
+      <button id="cs-sk-none" type="button" class="cs-sec">Tout décharger</button>
+      <button id="cs-sk-new" type="button" class="cs-sec">Créer</button>
+      <label style="border:1px solid var(--cs-acc);color:var(--cs-acc);border-radius:8px;padding:7px 14px">
+        Importer<input type="file" id="cs-sk-import" accept=".json,application/json" style="display:none"/>
+      </label>
+      <button id="cs-sk-export" type="button" class="cs-sec">Exporter</button>
+    </div>
+    <div id="cs-sk-form" class="cs-skform cs-hidden">
+      <input type="text" id="cs-sk-nom" maxlength="60" placeholder="Nom (ex. : Devis de maintenance)"/>
+      <input type="text" id="cs-sk-desc" maxlength="140" placeholder="Description courte"/>
+      <textarea id="cs-sk-instr" maxlength="1500" placeholder="Consignes pour le modèle : ce qu&#39;il doit produire, la structure, le ton, ce qu&#39;il ne doit jamais inventer…"></textarea>
+      <input type="text" id="cs-sk-ex" maxlength="200" placeholder="Exemple de demande (facultatif)" style="margin-top:6px"/>
+      <div class="cs-row"><label>Catégorie <select id="cs-sk-cat" style="min-width:0"></select></label>
+        <label><input type="checkbox" id="cs-sk-pro-in"/> À faire valider par un professionnel</label></div>
+      <div class="cs-row"><button id="cs-sk-save" type="button">Enregistrer</button><button id="cs-sk-cancel" type="button" class="cs-sec">Annuler</button></div>
+    </div>
+    <p class="cs-small" style="margin:4px 0 0">N'importez que des compétences de source sûre : ce sont des consignes données directement au modèle.</p>
+  </details>
+
+  
+  <div class="cs-box">
+    <div class="cs-row">
+      <h4 style="margin:0;flex:1">5. Conversation</h4>
+      <select id="cs-mode" aria-label="Mode" style="flex:0 1 260px;min-width:0">
+        <option value="libre">Questions libres</option>
+        <option value="diag">Pré-diagnostic informatique</option>
+      </select>
+    </div>
+    <div class="cs-log" id="cs-log" aria-live="polite"></div>
+    <form id="cs-form">
+      <input id="cs-in" type="text" placeholder="Chargez un modèle pour commencer…" autocomplete="off" disabled=""/>
+      <button id="cs-mic" type="button" class="cs-sec" disabled="" title="Dictée transcrite sur votre appareil (Whisper)">🎤</button>
+      <button id="cs-send" type="submit" disabled="">Envoyer</button>
+    </form>
+    <div class="cs-row" style="margin-top:8px">
+      <span class="cs-small" id="cs-speed" style="flex:1"></span>
+      <label><input type="checkbox" id="cs-tts"/> Lire les réponses</label>
+      <button id="cs-export" type="button" class="cs-sec">Exporter</button>
+      <button id="cs-clearchat" type="button" class="cs-sec">Effacer</button>
+    </div>
+    <div id="cs-diag" class="cs-hidden">
+      <div class="cs-row"><button id="cs-synth" type="button" disabled="">Préparer la synthèse pour Captain Soluce</button></div>
+      <div id="cs-synth-box" class="cs-hidden">
+        <textarea id="cs-synth-text" style="min-height:150px"></textarea>
+        <div class="cs-row" style="margin-top:6px">
+          <button id="cs-copy" type="button" class="cs-sec">Copier la synthèse</button>
+          <a id="cs-contact" href="/contactus" target="_blank" rel="noopener"><button type="button">Ouvrir la page de contact</button></a>
+          <span class="cs-small">Collez la synthèse dans le formulaire.</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="cs-notice" id="cs-notice">
+      <strong>Modèle expérimental en mode « noyau ».</strong> Vous échangez avec une intelligence artificielle, pas avec un technicien.
+      Ce petit modèle raisonne à partir des sources qu'on lui fournit, mais il peut se tromper, mal comprendre une source ou inventer une information.
+      Vérifiez toujours les réponses, notamment en ouvrant les sources citées, avant de prendre une décision.
+      Un pré-diagnostic n'est qu'une première piste : seul un technicien peut confirmer l'origine d'une panne.
+    </p>
+  </div>
+
+  <script type="module">
+    const root = document.getElementById("cs-noyau");
+    if (root && !root.dataset.init) {                 // l'éditeur Odoo peut réinjecter le bloc
+      root.dataset.init = "1";
+
+      // ====================== Réglages ======================
+      const WEBLLM_URL       = "https://esm.run/@mlc-ai/web-llm@0.2.87";
+      const TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js";
+      const PDFJS_URL        = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+      const PDFJS_WORKER_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+      const MAMMOTH_URL      = "https://cdn.jsdelivr.net/npm/mammoth@1.12.3/mammoth.browser.min.js";
+      const EMBED_MODEL      = "Xenova/multilingual-e5-small";   // recherche par le sens, multilingue
+      const ASR_MODEL        = "Xenova/whisper-base";            // dictée locale
+      const CONTACT_URL      = "/contactus";
+      const SITE_MAX_PAGES   = 60;
+      const TAILLE_MORCEAU   = 900;    // caractères par passage
+      const BUDGET_CONTEXTE  = 5000;   // caractères de passages envoyés au modèle (fenêtre de 4096 jetons)
+      const NB_PASSAGES      = 6;
+
+      const FAMILLES = [
+        ["SmolLM2-360M-Instruct", "SmolLM2 360M – très léger, raisonnement limité"],
+        ["Llama-3.2-1B-Instruct", "Llama 3.2 1B – léger"],
+        ["Qwen2.5-1.5B-Instruct", "Qwen 2.5 1,5B – bon compromis"],
+        ["Qwen2.5-3B-Instruct",   "Qwen 2.5 3B – plus capable, PC récent"]
+      ];
+
+      // ====================== Outils ======================
+      const $ = (id) => root.querySelector("#" + id);
+      const status = (t) => { $("cs-status").textContent = t; };
+      const kbInfo = (t) => { $("cs-kb-info").textContent = t; };
+      const barre = (id, f) => { $(id).style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + "%"; };
+      const go = (o) => (o / 1073741824).toFixed(1).replace(".", ",") + " Go";
+      $("cs-contact").href = CONTACT_URL;
+
+      const idb = {
+        ouvrir() {
+          return new Promise((ok, ko) => {
+            const r = indexedDB.open("cs-noyau", 1);
+            r.onupgradeneeded = () => r.result.createObjectStore("kv");
+            r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+          });
+        },
+        async op(mode, fn) {
+          const db = await this.ouvrir();
+          return new Promise((ok, ko) => {
+            const req = fn(db.transaction("kv", mode).objectStore("kv"));
+            req.onsuccess = () => ok(req.result); req.onerror = () => ko(req.error);
+          });
+        },
+        get(k) { return this.op("readonly", (s) => s.get(k)); },
+        set(k, v) { return this.op("readwrite", (s) => s.put(v, k)); },
+        del(k) { return this.op("readwrite", (s) => s.delete(k)); }
+      };
+
+      function chargerScript(url) {
+        return new Promise((ok, ko) => {
+          const s = document.createElement("script");
+          s.src = url; s.onload = ok; s.onerror = () => ko(new Error("Impossible de charger " + url));
+          document.head.append(s);
+        });
+      }
+
+      // ====================== État ======================
+      let webllm = null, f16 = null, engine = null, worker = null, modeleCharge = null;
+      let tf = null, extracteur = null, extracteurKO = false, asr = null;
+      let enCours = false;
+      const historique = [];          // { role, content }
+      const journal = [];             // pour l'export : { role, texte, sources }
+      // Base : sources { cle: {titre, url, type} } et passages [{ s: cle, ref, t: texte, v: vecteur|null }]
+      let base = { modele: EMBED_MODEL, sources: {}, passages: [] };
+
+      async function chargerLib() { if (!webllm) webllm = await import(WEBLLM_URL); return webllm; }
+
+      // ====================== Liste des modèles + cache ======================
+      function remplirModeles(recommande) {
+        const sel = $("cs-model");
+        const precedent = sel.value;
+        sel.innerHTML = "";
+        // Sans la bibliothèque (pas encore téléchargée), on propose la liste connue ;
+        // une fois chargée, la liste est vérifiée et complétée (mémoire requise).
+        const infos = webllm ? new Map(webllm.prebuiltAppConfig.model_list.map((m) => [m.model_id, m])) : null;
+        const suffixe = f16 === false ? "-q4f32_1-MLC" : "-q4f16_1-MLC";
+        for (const [fam, label] of FAMILLES) {
+          let id = fam + suffixe;
+          if (infos && !infos.has(id)) id = fam + "-q4f32_1-MLC";
+          if (infos && !infos.has(id)) continue;
+          const vram = infos ? infos.get(id).vram_required_MB : null;
+          const o = document.createElement("option");
+          o.value = id;
+          o.dataset.label = label + (vram ? " (~" + (vram / 1024).toFixed(1).replace(".", ",") + " Go de mémoire)" : "");
+          o.textContent = o.dataset.label;
+          sel.append(o);
+        }
+        const cible = [...sel.options].find((o) => o.value === precedent)
+          || [...sel.options].find((o) => o.value.startsWith(recommande || "Qwen2.5-1.5B")) || sel.options[0];
+        if (cible) sel.value = cible.value;
+        majCache();
+      }
+
+      async function majCache() {
+        if (webllm) {
+          for (const o of $("cs-model").options) {
+            if (!o.value) continue;
+            let en = false;
+            try { en = await webllm.hasModelInCache(o.value); } catch (e) {}
+            o.textContent = o.dataset.label + (en ? " · en cache" : "") + (o.value === modeleCharge ? " · chargé" : "");
+          }
+        }
+        try {
+          const est = await navigator.storage.estimate();
+          $("cs-cache").textContent = "Espace utilisé par ce site sur votre appareil : " + go(est.usage || 0) + ".";
+        } catch (e) {}
+        $("cs-delete").disabled = !$("cs-model").value;
+      }
+      $("cs-model").addEventListener("change", majCache);
+
+      // ====================== 1. Test de compatibilité (automatique) ======================
+      // Lancé au chargement de la page. N'affiche en clair que ce qui ne va pas, avec la marche à suivre ;
+      // le détail complet reste dans un volet repliable. Aucun téléchargement lourd : le CDN est seulement
+      // sondé, la bibliothèque n'est téléchargée qu'au clic sur « Charger le modèle ».
+      let testEnCours = null, testOK = null;
+      function lancerTest() {
+        if (!testEnCours) testEnCours = testerOrdinateur().finally(() => { testEnCours = null; });
+        return testEnCours;
+      }
+
+      async function testerOrdinateur() {
+        const ul = $("cs-tests"), pb = $("cs-problemes");
+        ul.innerHTML = ""; pb.innerHTML = "";
+        $("cs-verdict").style.color = "var(--cs-mut)";
+        $("cs-verdict").textContent = "Vérification automatique en cours…";
+        $("cs-test").disabled = true; $("cs-load").disabled = true;
+        let bloquant = false, alertes = 0;
+
+        const creerLigne = (etat, titre, detail, aide) => {
+          const li = document.createElement("li");
+          li.className = etat;
+          const ic = document.createElement("span"); ic.className = "cs-ic"; ic.textContent = ({ ok: "✓", warn: "!", ko: "✗" })[etat];
+          const tx = document.createElement("span"); tx.textContent = titre + (detail ? " — " : "");
+          if (detail) { const d = document.createElement("span"); d.className = "cs-det"; d.textContent = detail; tx.append(d); }
+          if (aide) { const a = document.createElement("span"); a.className = "cs-aide"; a.textContent = aide; tx.append(a); }
+          li.append(ic, tx);
+          return li;
+        };
+        const ligne = (etat, titre, detail, aide) => {
+          ul.append(creerLigne(etat, titre, detail));
+          if (etat !== "ok") pb.append(creerLigne(etat, titre, detail, aide));
+          if (etat === "ko") bloquant = true;
+          if (etat === "warn") alertes++;
+        };
+
+        window.isSecureContext
+          ? ligne("ok", "Connexion sécurisée (HTTPS)")
+          : ligne("ko", "Connexion non sécurisée", "WebGPU exige le HTTPS",
+              "Ouvrez la page avec une adresse en https://.");
+
+        const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+        mobile
+          ? ligne("warn", "Appareil mobile", "souvent trop limité en mémoire",
+              "Préférez un ordinateur ; sinon, gardez le modèle le plus léger.")
+          : ligne("ok", "Ordinateur de bureau ou portable");
+
+        let adapter = null;
+        if (!("gpu" in navigator)) {
+          ligne("ko", "WebGPU absent de ce navigateur", "",
+            "Ouvrez cette page dans Chrome ou Edge à jour. Firefox et Safari ne le proposent que dans leurs versions récentes et pas sur tous les systèmes.");
+        } else {
+          ligne("ok", "WebGPU disponible dans le navigateur");
+          try { adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" }); } catch (e) {}
+          if (!adapter) {
+            ligne("ko", "Carte graphique inaccessible", "",
+              "Mettez à jour le pilote de la carte graphique et vérifiez que l'accélération matérielle est activée dans les paramètres du navigateur (rubrique Système), puis relancez le test.");
+          } else {
+            let nom = "";
+            try {
+              const info = adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : null);
+              if (info) nom = [info.vendor, info.architecture, info.description].filter(Boolean).join(" ");
+            } catch (e) {}
+            if (adapter.isFallbackAdapter || (adapter.info && adapter.info.isFallbackAdapter)) {
+              ligne("ko", "Carte graphique simulée par le processeur", "beaucoup trop lent",
+                "Activez l'accélération matérielle du navigateur et mettez à jour le pilote graphique.");
+            } else {
+              ligne("ok", "Carte graphique détectée", nom || "modèle non communiqué par le navigateur");
+            }
+            f16 = adapter.features.has("shader-f16");
+            ligne("ok", "Calcul demi-précision (shader-f16)", f16 ? "pris en charge : versions q4f16, plus rapides" : "absent : versions q4f32 utilisées, un peu plus lourdes");
+            const mini = Math.min(adapter.limits.maxBufferSize, adapter.limits.maxStorageBufferBindingSize) / 1048576;
+            mini >= 1024
+              ? ligne("ok", "Limites mémoire du GPU", Math.round(mini) + " Mo par bloc")
+              : ligne("warn", "Limites mémoire du GPU basses", Math.round(mini) + " Mo par bloc",
+                  "Le modèle le plus léger a été présélectionné.");
+          }
+        }
+        if (f16 === null) f16 = false;
+
+        const ram = navigator.deviceMemory;
+        if (ram === undefined) ligne("warn", "Mémoire vive impossible à vérifier", "ce navigateur ne la communique pas",
+          "Pas bloquant : si le chargement échoue, choisissez un modèle plus léger.");
+        else if (ram >= 8) ligne("ok", "Mémoire vive", "au moins 8 Go (le navigateur n'indique pas au-delà)");
+        else if (ram >= 4) ligne("warn", "Mémoire vive limitée", ram + " Go",
+          "Fermez les onglets et applications inutiles ; un modèle léger a été présélectionné.");
+        else ligne("ko", "Mémoire vive insuffisante", ram + " Go", "Utilisez un ordinateur disposant d'au moins 4 Go de mémoire vive.");
+
+        let libre = null;
+        try {
+          const est = await navigator.storage.estimate();
+          libre = est.quota - est.usage;
+          libre >= 3 * 1073741824
+            ? ligne("ok", "Espace pour le cache", go(libre) + " disponibles pour ce site")
+            : ligne("warn", "Espace de cache limité", go(libre) + " disponibles",
+                "Libérez de l'espace disque, ou quittez la navigation privée qui limite fortement le stockage.");
+        } catch (e) { ligne("warn", "Espace de cache impossible à vérifier", "", "Pas bloquant ; le téléchargement dira s'il manque de place."); }
+
+        let idbOK = false;
+        try { await idb.ouvrir(); idbOK = true; } catch (e) {}
+        idbOK
+          ? ligne("ok", "Stockage local de la base de connaissances")
+          : ligne("warn", "Stockage local indisponible", "base et compétences perdues en quittant la page",
+              "Souvent dû à la navigation privée : ouvrez la page dans une fenêtre normale.");
+
+        (navigator.mediaDevices && window.MediaRecorder)
+          ? ligne("ok", "Microphone utilisable pour la dictée", "facultatif")
+          : ligne("warn", "Dictée vocale indisponible", "facultatif", "Le reste fonctionne normalement.");
+
+        // Sondage léger du CDN : on vérifie qu'il répond, sans télécharger la bibliothèque.
+        try {
+          const ctl = new AbortController();
+          const minuteur = setTimeout(() => ctl.abort(), 8000);
+          await fetch(WEBLLM_URL, { method: "HEAD", mode: "no-cors", cache: "no-store", signal: ctl.signal });
+          clearTimeout(minuteur);
+          ligne("ok", "Serveur des modèles (CDN) joignable");
+        } catch (e) {
+          ligne("ko", "Serveur des modèles (CDN) injoignable", e.name === "AbortError" ? "pas de réponse en 8 s" : "",
+            "Vérifiez la connexion, désactivez le bloqueur de publicité pour ce site ou essayez un autre réseau (certains réseaux d'entreprise le bloquent).");
+        }
+
+        let reco = "Qwen2.5-1.5B";
+        if (ram !== undefined && ram < 8) reco = ram >= 4 ? "Llama-3.2-1B" : "SmolLM2-360M";
+        if (libre !== null && libre < 2 * 1073741824) reco = "SmolLM2-360M";
+        if (mobile) reco = "SmolLM2-360M";
+        if (adapter && Math.min(adapter.limits.maxBufferSize, adapter.limits.maxStorageBufferBindingSize) < 1073741824) reco = "SmolLM2-360M";
+        remplirModeles(reco);
+
+        const choisi = $("cs-model").selectedOptions[0];
+        if (bloquant) {
+          $("cs-verdict").style.color = "var(--cs-ko)";
+          $("cs-verdict").textContent = "✗ Le noyau ne peut pas fonctionner sur cet appareil en l'état. Voici ce qu'il faut corriger :";
+        } else if (alertes) {
+          $("cs-verdict").style.color = "var(--cs-warn)";
+          $("cs-verdict").textContent = "! Compatible, avec quelques réserves ci-dessous. Modèle conseillé : " + (choisi ? choisi.dataset.label : reco) + ".";
+        } else {
+          $("cs-verdict").style.color = "var(--cs-ok)";
+          $("cs-verdict").textContent = "✓ Votre ordinateur est compatible. Modèle conseillé : " + (choisi ? choisi.dataset.label : reco) + ".";
+        }
+        pb.classList.toggle("cs-hidden", !pb.children.length);
+        $("cs-load").disabled = bloquant;
+        if (!engine) status(bloquant ? "Chargement impossible tant que les points en rouge ne sont pas corrigés." : "Prêt. Vous pouvez charger le modèle.");
+        $("cs-test").disabled = false;
+        testOK = !bloquant;
+        return testOK;
+      }
+      $("cs-test").addEventListener("click", lancerTest);
+
+      // ====================== 2. Chargement / déchargement ======================
+      // Le modèle tourne dans un processus séparé (Web Worker) pour ne pas figer la page.
+      // Si le navigateur refuse, repli sur le processus principal.
+      async function creerMoteur(id, cb) {
+        try {
+          const code = 'import { WebWorkerMLCEngineHandler } from "' + WEBLLM_URL + '";\n'
+            + "const h = new WebWorkerMLCEngineHandler();\nself.onmessage = (m) => h.onmessage(m);";
+          const w = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })), { type: "module" });
+          const echec = new Promise((_, ko) => w.addEventListener("error", (e) => ko(new Error(e.message || "processus séparé indisponible"))));
+          const e = await Promise.race([webllm.CreateWebWorkerMLCEngine(w, id, { initProgressCallback: cb }), echec]);
+          worker = w;
+          return { e, ou: "processus séparé" };
+        } catch (err) {
+          if (worker) { worker.terminate(); worker = null; }
+          status("Processus séparé indisponible (" + err.message + "), nouvel essai dans la page…");
+          const e = await webllm.CreateMLCEngine(id, { initProgressCallback: cb });
+          return { e, ou: "page principale" };
+        }
+      }
+
+      function etatSaisie() {
+        const pret = !!engine && !enCours;
+        $("cs-in").disabled = !pret;
+        const ex = typeof exempleActif === "function" ? exempleActif() : "";
+        $("cs-in").placeholder = engine ? (ex ? "Ex. : " + ex : "Posez votre question…") : "Chargez un modèle pour commencer…";
+        $("cs-mic").disabled = !pret || !(navigator.mediaDevices && window.MediaRecorder);
+        $("cs-send").disabled = !engine;
+        $("cs-send").textContent = enCours ? "Arrêter" : "Envoyer";
+        $("cs-send").classList.toggle("cs-stop", enCours);
+        $("cs-synth").disabled = !pret || !historique.length;
+        $("cs-unload").disabled = !engine || enCours;
+      }
+
+      $("cs-load").addEventListener("click", async () => {
+        if (testOK === null || testEnCours) { const ok = await lancerTest(); if (!ok) return; }
+        const id = $("cs-model").value;
+        if (!id) return;
+        for (const b of ["cs-load", "cs-model", "cs-test", "cs-unload", "cs-delete", "cs-wipe"]) $(b).disabled = true;
+        try {
+          if (!webllm) {
+            status("Téléchargement de la bibliothèque…");
+            try { await chargerLib(); } catch (e) { throw new Error("bibliothèque injoignable sur le CDN (" + e.message + ")"); }
+            remplirModeles();                       // vérifie la liste et ajoute la mémoire requise
+            if (![...$("cs-model").options].some((o) => o.value === id)) throw new Error("modèle absent de cette version de la bibliothèque");
+            $("cs-model").value = id;
+          }
+          const cb = (p) => { barre("cs-prog", p.progress || 0); status(p.text || "Téléchargement…"); };
+          let ou = worker ? "processus séparé" : "page principale";
+          if (engine) { engine.setInitProgressCallback?.(cb); await engine.reload(id); }
+          else { const r = await creerMoteur(id, cb); engine = r.e; ou = r.ou; }
+          modeleCharge = id;
+          historique.length = 0;
+          status("Modèle chargé (" + ou + ") : vous pouvez poser vos questions.");
+        } catch (e) {
+          engine = null; modeleCharge = null;
+          status("Échec du chargement : " + e.message + " — essayez un modèle plus léger.");
+        } finally {
+          for (const b of ["cs-load", "cs-model", "cs-test", "cs-wipe"]) $(b).disabled = false;
+          etatSaisie(); majCache();
+        }
+      });
+
+      async function vider() {
+        if (engine) { try { await engine.unload(); } catch (e) {} }
+        if (worker) { worker.terminate(); worker = null; }
+        engine = null; modeleCharge = null;
+        barre("cs-prog", 0);
+        etatSaisie();
+      }
+
+      $("cs-unload").addEventListener("click", async () => {
+        await vider();
+        status("Modèle vidé de la mémoire. Il reste sur le disque : le recharger sera rapide.");
+        majCache();
+      });
+
+      $("cs-delete").addEventListener("click", async () => {
+        const id = $("cs-model").value;
+        if (!id) return;
+        try { await chargerLib(); } catch (e) { status("Bibliothèque injoignable : suppression impossible pour l'instant."); return; }
+        if (id === modeleCharge) await vider();
+        try { await webllm.deleteModelAllInfoInCache(id); status("Modèle supprimé du disque."); }
+        catch (e) { status("Suppression impossible : " + e.message); }
+        majCache();
+      });
+
+      $("cs-wipe").addEventListener("click", async () => {
+        if (!confirm("Effacer les modèles téléchargés, la base de connaissances et la conversation ?")) return;
+        await vider();
+        try { await chargerLib(); } catch (e) {}
+        if (webllm) {
+          for (const [fam] of FAMILLES) for (const q of ["-q4f16_1-MLC", "-q4f32_1-MLC"]) {
+            try { await webllm.deleteModelAllInfoInCache(fam + q); } catch (e) {}
+          }
+        }
+        try { await caches.delete("transformers-cache"); } catch (e) {}
+        extracteur = null; asr = null;
+        await viderBase(); effacerConversation();
+        status("Tout a été effacé de cet appareil.");
+        majCache();
+      });
+
+      // ====================== 3. Base de connaissances ======================
+      const STOP = new Set(("les des une un le la de du et en au aux pour par sur dans avec sans est sont pas plus que qui quoi "
+        + "dont mais ou donc car ce cet cette ces se sa son ses leur leurs nous vous ils elles il elle on ne tout tous "
+        + "comment quel quelle quels quelles faire peut etre avoir the and for with").split(" "));
+      const mots = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
+
+      function decouper(texte) {
+        const t = texte.replace(/\s+/g, " ").trim();
+        const out = [];
+        let i = 0;
+        while (i < t.length) {
+          let fin = Math.min(i + TAILLE_MORCEAU, t.length);
+          if (fin < t.length) {
+            const p = Math.max(t.lastIndexOf(". ", fin), t.lastIndexOf("? ", fin), t.lastIndexOf("! ", fin));
+            if (p > i + TAILLE_MORCEAU * 0.5) fin = p + 1;
+          }
+          out.push(t.slice(i, fin).trim());
+          if (fin >= t.length) break;
+          i = Math.max(fin - 150, i + 1);
+        }
+        return out.filter((c) => c.length > 40);
+      }
+
+      async function chargerExtracteur() {
+        if (extracteur) return extracteur;
+        if (extracteurKO) return null;
+        try {
+          kbInfo("Téléchargement du modèle de recherche par le sens (~120 Mo, une seule fois)…");
+          tf = tf || await import(TRANSFORMERS_URL);
+          tf.env.allowLocalModels = false;
+          extracteur = await tf.pipeline("feature-extraction", EMBED_MODEL, {
+            dtype: "q8",
+            progress_callback: (p) => { if (p.status === "progress" && p.total) barre("cs-kb-prog", p.loaded / p.total); }
+          });
+          return extracteur;
+        } catch (e) {
+          extracteurKO = true;
+          kbInfo("Recherche par le sens indisponible (" + e.message + ") : repli sur la recherche par mots-clés.");
+          return null;
+        }
+      }
+
+      async function vectoriser(textes, prefixe, prog) {
+        const ext = await chargerExtracteur();
+        if (!ext) return null;
+        const res = [];
+        for (let i = 0; i < textes.length; i += 8) {
+          const out = await ext(textes.slice(i, i + 8).map((t) => prefixe + t), { pooling: "mean", normalize: true });
+          res.push(...out.tolist());
+          prog?.((i + 8) / textes.length);
+        }
+        return res;
+      }
+
+      async function sauverBase() {
+        try { await idb.set("base", base); } catch (e) { /* stockage indisponible : base gardée en mémoire */ }
+      }
+
+      function afficherBase() {
+        const ul = $("cs-kb-list");
+        ul.innerHTML = "";
+        const compte = {};
+        for (const p of base.passages) compte[p.s] = (compte[p.s] || 0) + 1;
+        for (const [cle, src] of Object.entries(base.sources)) {
+          const li = document.createElement("li");
+          const t = document.createElement("span");
+          t.textContent = ({ site: "🌐 ", fichier: "📄 ", texte: "📝 " })[src.type] + src.titre + " (" + (compte[cle] || 0) + " passages)";
+          const b = document.createElement("button");
+          b.type = "button"; b.textContent = "✕"; b.title = "Retirer cette source";
+          b.addEventListener("click", async () => { retirerSource(cle); await sauverBase(); afficherBase(); });
+          li.append(t, b); ul.append(li);
+        }
+        const n = Object.keys(base.sources).length;
+        const sens = base.passages.length && base.passages.every((p) => p.v) ? "recherche par le sens" : "recherche par mots-clés";
+        kbInfo(n ? n + " source(s), " + base.passages.length + " passages – " + sens + "." : "Base vide : le noyau ne s'appuiera que sur Wikipédia (si cochée) ou sur sa mémoire, moins fiable.");
+        barre("cs-kb-prog", 0);
+      }
+
+      function retirerSource(cle) {
+        delete base.sources[cle];
+        base.passages = base.passages.filter((p) => p.s !== cle);
+      }
+
+      async function viderBase() {
+        base = { modele: EMBED_MODEL, sources: {}, passages: [] };
+        try { await idb.del("base"); } catch (e) {}
+        afficherBase();
+      }
+      $("cs-kb-clear").addEventListener("click", async () => { if (confirm("Vider la base de connaissances ?")) await viderBase(); });
+
+      // Ajoute une source : morceaux = [{ ref, texte }]
+      async function ajouterSource(cle, src, morceaux) {
+        retirerSource(cle);
+        const passages = [];
+        for (const m of morceaux) for (const t of decouper(m.texte)) passages.push({ s: cle, ref: m.ref || "", t, v: null });
+        if (!passages.length) return 0;
+        kbInfo("Indexation de « " + src.titre + " » (" + passages.length + " passages)…");
+        const vecs = await vectoriser(passages.map((p) => p.t), "passage: ", (f) => barre("cs-kb-prog", f));
+        if (vecs) passages.forEach((p, i) => { p.v = vecs[i]; });
+        base.sources[cle] = src;
+        base.passages.push(...passages);
+        return passages.length;
+      }
+
+      function verrouKB(on) {
+        for (const id of ["cs-kb-site", "cs-kb-addtext", "cs-kb-clear", "cs-kb-files"]) $(id).disabled = on;
+      }
+
+      // ---- Lecture du site (même domaine : pas de blocage de sécurité) ----
+      async function urlsDuSite() {
+        const lireXML = async (u) => {
+          const r = await fetch(u, { credentials: "same-origin" });
+          if (!r.ok) throw new Error(u + " : " + r.status);
+          return new DOMParser().parseFromString(await r.text(), "application/xml");
+        };
+        let urls = [];
+        try {
+          const doc = await lireXML(location.origin + "/sitemap.xml");
+          const sous = [...doc.querySelectorAll("sitemap > loc")].map((n) => n.textContent.trim());
+          if (sous.length) {
+            for (const s of sous.slice(0, 10)) {
+              try { urls.push(...[...(await lireXML(s)).querySelectorAll("url > loc")].map((n) => n.textContent.trim())); } catch (e) {}
+            }
+          } else {
+            urls = [...doc.querySelectorAll("url > loc")].map((n) => n.textContent.trim());
+          }
+        } catch (e) {
+          // Pas de plan du site : on suit les liens de la page courante.
+          urls = [...document.querySelectorAll("a[href]")].map((a) => a.href);
+        }
+        const langue = location.pathname.match(/^\/([a-z]{2}(?:_[A-Z]{2})?)(\/|$)/)?.[1] || null;
+        const garder = new Set();
+        for (const u of urls) {
+          let x; try { x = new URL(u, location.origin); } catch (e) { continue; }
+          if (x.origin !== location.origin) continue;
+          const p = x.pathname;
+          if (/\.(pdf|jpe?g|png|gif|webp|svg|zip|xml)$/i.test(p)) continue;
+          if (/^\/(web|odoo|my|website|shop\/cart|shop\/checkout|payment|event\/.*\/register)(\/|$)/.test(p)) continue;
+          if (!$("cs-kb-shop").checked && /^\/(([a-z]{2}(_[A-Z]{2})?)\/)?shop(\/|$)/.test(p)) continue;
+          const seg = p.match(/^\/([a-z]{2}(?:_[A-Z]{2})?)(\/|$)/)?.[1] || null;
+          if (seg !== langue) continue;            // une seule langue : celle de la page
+          garder.add(x.origin + p);
+        }
+        return [...garder].slice(0, SITE_MAX_PAGES);
+      }
+
+      function texteDePage(html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const zone = doc.querySelector("main") || doc.querySelector("#wrap") || doc.body;
+        if (!zone) return { titre: doc.title, texte: "" };
+        zone.querySelectorAll("script,style,noscript,nav,header,footer,form,svg,#cs-noyau,.o_cookies_discrepancy").forEach((n) => n.remove());
+        const blocs = [...zone.querySelectorAll("h1,h2,h3,h4,h5,p,li,td,th,dt,dd,blockquote,figcaption")]
+          .map((n) => n.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+        const texte = blocs.length ? [...new Set(blocs)].join("\n") : zone.textContent;
+        return { titre: (doc.title || "").trim(), texte };
+      }
+
+      $("cs-kb-site").addEventListener("click", async () => {
+        verrouKB(true);
+        try {
+          kbInfo("Lecture du plan du site…");
+          const urls = await urlsDuSite();
+          if (!urls.length) { kbInfo("Aucune page trouvée sur ce site."); return; }
+          let faites = 0, total = 0;
+          const file = [...urls];
+          const lire = async () => {
+            while (file.length) {
+              const u = file.shift();
+              try {
+                const r = await fetch(u, { credentials: "same-origin" });
+                if (r.ok && (r.headers.get("content-type") || "").includes("text/html")) {
+                  const { titre, texte } = texteDePage(await r.text());
+                  if (texte.length > 80) {
+                    const chemin = new URL(u).pathname;
+                    total += await ajouterSource("site:" + chemin, { titre: titre || chemin, url: u, type: "site" }, [{ texte }]);
+                  }
+                }
+              } catch (e) { /* page ignorée */ }
+              faites++;
+              barre("cs-kb-prog", faites / urls.length);
+              kbInfo("Pages lues : " + faites + " / " + urls.length + "…");
+            }
+          };
+          await Promise.all([lire(), lire(), lire()]);
+          await sauverBase(); afficherBase();
+          kbInfo($("cs-kb-info").textContent + " Site lu : " + urls.length + " pages examinées.");
+        } catch (e) {
+          kbInfo("Lecture du site impossible : " + e.message);
+        } finally { verrouKB(false); }
+      });
+
+      // ---- Import de fichiers (lus sur l'appareil) ----
+      async function lireFichier(f) {
+        const nom = f.name.toLowerCase();
+        if (nom.endsWith(".pdf")) {
+          const pdfjs = await import(PDFJS_URL);
+          pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+          const pdf = await pdfjs.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+          const pages = [];
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const c = await (await pdf.getPage(i)).getTextContent();
+            pages.push({ ref: "p. " + i, texte: c.items.map((it) => it.str).join(" ") });
+          }
+          return pages;
+        }
+        if (nom.endsWith(".docx")) {
+          if (!window.mammoth) await chargerScript(MAMMOTH_URL);
+          const r = await window.mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() });
+          return [{ texte: r.value }];
+        }
+        if (nom.endsWith(".html") || nom.endsWith(".htm")) return [{ texte: texteDePage(await f.text()).texte }];
+        return [{ texte: await f.text() }];
+      }
+
+      $("cs-kb-files").addEventListener("change", async (ev) => {
+        const fichiers = [...ev.target.files];
+        ev.target.value = "";
+        if (!fichiers.length) return;
+        verrouKB(true);
+        try {
+          for (const f of fichiers) {
+            try {
+              kbInfo("Lecture de « " + f.name + " »…");
+              const morceaux = await lireFichier(f);
+              const n = await ajouterSource("fichier:" + f.name, { titre: f.name, url: "", type: "fichier" }, morceaux);
+              if (!n) kbInfo("« " + f.name + " » ne contient pas de texte exploitable (PDF scanné ?).");
+            } catch (e) { kbInfo("Fichier « " + f.name + " » illisible : " + e.message); }
+          }
+          await sauverBase(); afficherBase();
+        } finally { verrouKB(false); }
+      });
+
+      // ---- Texte collé ----
+      $("cs-kb-addtext").addEventListener("click", async () => {
+        const t = $("cs-kb-text").value.trim();
+        if (!t) return;
+        verrouKB(true);
+        try {
+          const titre = "Texte collé : " + t.slice(0, 40).replace(/\s+/g, " ") + (t.length > 40 ? "…" : "");
+          await ajouterSource("texte:" + Date.now(), { titre, url: "", type: "texte" }, [{ texte: t }]);
+          $("cs-kb-text").value = "";
+          await sauverBase(); afficherBase();
+        } finally { verrouKB(false); }
+      });
+
+      // ---- Wikipédia (API ouverte aux autres sites via origin=*) ----
+      async function chercherWikipedia(requete) {
+        const u = "https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3"
+          + "&prop=extracts|info&inprop=url&exintro=1&explaintext=1&exlimit=3&gsrsearch=" + encodeURIComponent(requete);
+        const r = await fetch(u);
+        if (!r.ok) throw new Error("Wikipédia : " + r.status);
+        const pages = Object.values((await r.json()).query?.pages || {});
+        const sources = {}, passages = [];
+        for (const p of pages) {
+          if (!p.extract) continue;
+          const cle = "wiki:" + p.pageid;
+          sources[cle] = { titre: "Wikipédia – " + p.title, url: p.fullurl, type: "wiki" };
+          for (const t of decouper(p.extract)) passages.push({ s: cle, ref: "", t, v: null });
+        }
+        if (passages.length && base.passages.some((x) => x.v)) {
+          const vecs = await vectoriser(passages.map((x) => x.t), "passage: ");
+          if (vecs) passages.forEach((x, i) => { x.v = vecs[i]; });
+        }
+        return { sources, passages };
+      }
+
+      // ---- Recherche hybride : sens (cosinus) + mots-clés (BM25) ----
+      async function rechercher(question, pool, budget = BUDGET_CONTEXTE) {
+        if (!pool.length) return [];
+        const qm = mots(question);
+        const df = new Map();
+        const docs = pool.map((p) => {
+          const tfm = new Map();
+          const m = mots(p.t);
+          for (const w of m) tfm.set(w, (tfm.get(w) || 0) + 1);
+          for (const w of new Set(m)) df.set(w, (df.get(w) || 0) + 1);
+          return { tfm, len: m.length || 1 };
+        });
+        const moy = docs.reduce((a, d) => a + d.len, 0) / docs.length;
+        const N = pool.length;
+        const bm25 = docs.map((d) => qm.reduce((s, w) => {
+          const f = d.tfm.get(w); if (!f) return s;
+          const idf = Math.log(1 + (N - df.get(w) + 0.5) / (df.get(w) + 0.5));
+          return s + idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * d.len / moy));
+        }, 0));
+        const maxB = Math.max(...bm25, 1e-9);
+        let cos = null;
+        if (pool.some((p) => p.v)) {
+          const qv = (await vectoriser([question], "query: "))?.[0];
+          if (qv) cos = pool.map((p) => p.v ? p.v.reduce((s, x, i) => s + x * qv[i], 0) : 0);
+        }
+        const score = pool.map((p, i) => cos ? 0.7 * cos[i] + 0.3 * bm25[i] / maxB : bm25[i] / maxB);
+        const ordre = pool.map((p, i) => i).sort((a, b) => score[b] - score[a]);
+        const choisis = [];
+        let taille = 0;
+        for (const i of ordre) {
+          if (choisis.length >= NB_PASSAGES) break;
+          if (!cos && bm25[i] === 0) break;          // sans recherche par le sens, on écarte les passages sans mot commun
+          if (cos && cos[i] < 0.75 && bm25[i] === 0) continue;
+          if (taille + pool[i].t.length > budget) continue;
+          choisis.push(pool[i]); taille += pool[i].t.length;
+        }
+        return choisis;
+      }
+
+      // ====================== 4. Conversation ======================
+      const ajouter = (cls, texte) => {
+        const p = document.createElement("p");
+        p.className = "cs-msg " + cls; p.textContent = texte;
+        $("cs-log").append(p); $("cs-log").scrollTop = $("cs-log").scrollHeight;
+        return p;
+      };
+
+      function afficherSources(apres, passages, sources, reponse) {
+        if (!passages.length) return [];
+        const cites = new Set([...reponse.matchAll(/\[(\d+)\]/g)].map((m) => +m[1]));
+        const liste = passages.map((p, i) => ({ n: i + 1, p })).filter((x) => !cites.size || cites.has(x.n));
+        const div = document.createElement("div");
+        div.className = "cs-src";
+        div.append(cites.size ? "Sources citées : " : "Passages fournis au modèle (aucune citation dans la réponse, vérifiez) : ");
+        const sortie = [];
+        liste.forEach((x, k) => {
+          const src = sources[x.p.s] || { titre: "source retirée" };
+          const lib = "[" + x.n + "] " + src.titre + (x.p.ref ? ", " + x.p.ref : "");
+          if (src.url) { const a = document.createElement("a"); a.href = src.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = lib; div.append(a); }
+          else div.append(lib);
+          if (k < liste.length - 1) div.append(" · ");
+          sortie.push(lib + (src.url ? " " + src.url : ""));
+        });
+        apres.after(div);
+        return sortie;
+      }
+
+      const PROMPT_LIBRE = "Tu es un noyau de raisonnement : tu ne t'appuies pas sur ta mémoire mais sur les passages numérotés fournis. "
+        + "Réponds en français, de façon claire et concise. Cite chaque information avec le numéro de son passage entre crochets, par exemple [2]. "
+        + "Si les passages ne permettent pas de répondre, dis-le franchement et n'invente rien.";
+      const PROMPT_SANS_SOURCE = "Tu es un petit assistant expérimental. Réponds en français, de façon concise. "
+        + "Aucune source n'est fournie : préviens que ta réponse vient de ta mémoire, qui est limitée et peut contenir des erreurs.";
+      const PROMPT_TRAVAIL = "Tu es un assistant de travail pour une entreprise. Réponds en français en appliquant les compétences actives à la demande. "
+        + "N'invente aucun fait précis (nom, chiffre, date, prix, référence légale) absent de la demande : écris [à compléter] à la place.";
+      const PROMPT_DIAG ="Tu es l'assistant de pré-diagnostic informatique de Captain Soluce, prestataire informatique. "
+        + "Pose une seule question à la fois pour comprendre : le problème, l'appareil et le système, depuis quand, ce qui a déjà été essayé, l'urgence et l'impact. "
+        + "Ne propose que des vérifications simples et sans risque (redémarrer, vérifier un câble ou une connexion). "
+        + "Ne demande jamais de mot de passe, de code ou d'information bancaire. Rappelle qu'un technicien doit confirmer le diagnostic. "
+        + "Si des passages numérotés sont fournis, tu peux t'en servir en les citant entre crochets.";
+
+      async function motsCles(question) {
+        const r = await engine.chat.completions.create({
+          messages: [
+            { role: "system", content: "Tu transformes une question en requête de recherche Wikipédia : 2 à 5 mots-clés en français, sans phrase, sans ponctuation." },
+            { role: "user", content: question }
+          ],
+          temperature: 0, max_tokens: 24
+        });
+        return (r.choices[0]?.message?.content || question).replace(/["«»\n]/g, " ").trim().slice(0, 120) || question;
+      }
+
+      // ---- Vérification des calculs écrits « a × b = c » (les petits modèles calculent mal) ----
+      const ESP = "[ \\u00a0\\u202f]";
+      const NB = "-?\\d{1,3}(?:" + ESP + "\\d{3})+(?:,\\d+)?|-?\\d+(?:[.,]\\d+)?";
+      const UNITE = "(?:%|k€|€|EUR|euros?)?";
+      const OP = "[-+−×x*\\/÷]";
+      const RE_CALC = new RegExp("((?:" + NB + ")\\s*" + UNITE + "(?:\\s*" + OP + "\\s*(?:" + NB + ")\\s*" + UNITE + ")+)\\s*=\\s*(" + NB + ")\\s*(" + UNITE + ")", "g");
+      const nombre = (t) => parseFloat(t.replace(new RegExp(ESP, "g"), "").replace(",", "."));
+      function evaluer(expr) {
+        const jetons = expr.match(new RegExp("(?:" + NB + ")\\s*" + UNITE + "|" + OP, "g"));
+        if (!jetons) return null;
+        // Nombres (un % divise par 100, € est ignoré) et opérateurs ; × et / passent avant + et −.
+        const vals = [], ops = [];
+        let attendNombre = true;
+        for (let j of jetons) {
+          j = j.trim();
+          if (attendNombre) {
+            const n = j.match(new RegExp("^(" + NB + ")"));
+            if (!n) return null;
+            vals.push(nombre(n[1]) / (j.endsWith("%") ? 100 : 1));
+            attendNombre = false;
+          } else { ops.push(j.replace("−", "-").replace(/[×x]/, "*").replace("÷", "/")); attendNombre = true; }
+        }
+        if (vals.length !== ops.length + 1 || vals.some(isNaN)) return null;
+        const v2 = [vals[0]], o2 = [];
+        ops.forEach((o, i) => {
+          if (o === "*" || o === "/") v2[v2.length - 1] = o === "*" ? v2.at(-1) * vals[i + 1] : v2.at(-1) / vals[i + 1];
+          else { o2.push(o); v2.push(vals[i + 1]); }
+        });
+        return o2.reduce((acc, o, i) => (o === "+" ? acc + v2[i + 1] : acc - v2[i + 1]), v2[0]);
+      }
+      function verifierCalculs(texte) {
+        const faux = []; let justes = 0;
+        for (const m of texte.matchAll(RE_CALC)) {
+          const r = evaluer(m[1]);
+          if (r === null || !isFinite(r)) continue;
+          const pct = m[3] === "%";
+          let annonce = nombre(m[2]);
+          if (pct) annonce /= 100;
+          const tol = Math.max(0.011, Math.abs(r) * 0.001);
+          if (Math.abs(r - annonce) <= tol) justes++;
+          else faux.push({ texte: m[0].trim(), attendu: (pct ? r * 100 : r).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + (pct ? " %" : "") });
+        }
+        return { faux, justes };
+      }
+
+      function lireAHauteVoix(texte) {
+        if (!$("cs-tts").checked || !window.speechSynthesis) return;
+        const voix = speechSynthesis.getVoices().find((v) => v.lang.startsWith("fr") && v.localService);
+        if (!voix) return;
+        const u = new SpeechSynthesisUtterance(texte.replace(/\[\d+\]/g, ""));
+        u.voice = voix; u.lang = voix.lang;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      }
+
+      async function repondre(q) {
+        enCours = true; etatSaisie();
+        ajouter("cs-u", "Vous : " + q);
+        journal.push({ role: "Vous", texte: q });
+        const sortie = ajouter("cs-a", "IA : recherche dans les sources…");
+        let rep = "";
+        try {
+          // 1. Récupération des connaissances
+          let pool = base.passages, sources = { ...base.sources };
+          if ($("cs-kb-wiki").checked) {
+            try {
+              const requete = await motsCles(q);
+              sortie.textContent = "IA : recherche sur Wikipédia (« " + requete + " »)…";
+              const w = await chercherWikipedia(requete);
+              pool = pool.concat(w.passages); Object.assign(sources, w.sources);
+            } catch (e) { sortie.textContent = "IA : Wikipédia injoignable, je continue sans."; }
+          }
+          // Les consignes des compétences prennent de la place : on réduit d'autant celle des sources.
+          const comp = competencesActives();
+          const tailleComp = comp.reduce((s, c) => s + c.instr.length, 0);
+          const passages = await rechercher(q, pool, Math.max(2000, BUDGET_CONTEXTE - tailleComp));
+
+          // 2. Construction du message
+          const mode = $("cs-mode").value;
+          let systeme = mode === "diag" ? PROMPT_DIAG
+            : passages.length ? PROMPT_LIBRE : (comp.length ? PROMPT_TRAVAIL : PROMPT_SANS_SOURCE);
+          if (comp.length) systeme += "\n\n--- COMPÉTENCES ACTIVES ---\n" + comp.map((c) => "## " + c.nom + "\n" + c.instr).join("\n\n");
+          if (passages.length) {
+            systeme += "\n\n--- PASSAGES ---\n" + passages.map((p, i) => {
+              const s = sources[p.s];
+              return "[" + (i + 1) + "] (" + (s ? s.titre : "") + (p.ref ? ", " + p.ref : "") + ") " + p.t;
+            }).join("\n");
+          }
+          historique.push({ role: "user", content: q });
+          const messages = [{ role: "system", content: systeme },
+            ...historique.slice(-6).map((m) => ({ role: m.role, content: m.content.slice(0, 800) }))];
+
+          // 3. Génération en continu
+          const debut = performance.now();
+          let jetons = 0, vitesse = null;
+          sortie.textContent = "IA : ";
+          const flux = await engine.chat.completions.create({
+            messages, stream: true, temperature: 0.3, stream_options: { include_usage: true }
+          });
+          for await (const m of flux) {
+            const d = m.choices?.[0]?.delta?.content || "";
+            if (d) { rep += d; jetons++; sortie.textContent = "IA : " + rep; $("cs-log").scrollTop = $("cs-log").scrollHeight; }
+            if (m.usage?.extra?.decode_tokens_per_s) vitesse = m.usage.extra.decode_tokens_per_s;
+          }
+          if (!vitesse && jetons) vitesse = jetons / ((performance.now() - debut) / 1000);
+          if (vitesse) $("cs-speed").textContent = "Vitesse : " + vitesse.toFixed(1).replace(".", ",") + " jetons/s";
+          historique.push({ role: "assistant", content: rep || "(réponse interrompue)" });
+          const src = afficherSources(sortie, passages, sources, rep);
+          const verif = verifierCalculs(rep);
+          if (verif.faux.length || verif.justes) {
+            const div = document.createElement("div");
+            div.className = "cs-src " + (verif.faux.length ? "cs-calc-ko" : "cs-calc-ok");
+            div.textContent = verif.faux.length
+              ? "⚠ Calcul(s) faux détecté(s) : " + verif.faux.map((f) => f.texte + " → résultat attendu : " + f.attendu).join(" ; ")
+              : "✓ " + verif.justes + " calcul(s) revérifié(s) par la page : justes.";
+            (sortie.nextElementSibling?.classList.contains("cs-src") ? sortie.nextElementSibling : sortie).after(div);
+            src.push(div.textContent);
+          }
+          journal.push({ role: "IA", texte: rep, sources: src });
+          lireAHauteVoix(rep);
+        } catch (e) {
+          sortie.textContent = "IA : erreur – " + e.message;
+          if (historique.at(-1)?.role === "user") historique.pop();
+        } finally {
+          enCours = false; etatSaisie(); $("cs-in").focus();
+        }
+      }
+
+      $("cs-form").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        if (enCours) { engine?.interruptGenerate(); return; }      // bouton « Arrêter »
+        const q = $("cs-in").value.trim();
+        if (!q || !engine) return;
+        $("cs-in").value = "";
+        repondre(q);
+      });
+
+      function effacerConversation() {
+        historique.length = 0; journal.length = 0;
+        $("cs-log").innerHTML = ""; $("cs-speed").textContent = "";
+        $("cs-synth-box").classList.add("cs-hidden");
+        etatSaisie();
+      }
+      $("cs-clearchat").addEventListener("click", effacerConversation);
+
+      $("cs-export").addEventListener("click", () => {
+        if (!journal.length) return;
+        const lignes = ["Conversation avec le noyau IA – " + new Date().toLocaleString("fr-FR"),
+          "Modèle : " + (modeleCharge || "?"),
+          "Compétences actives : " + (competencesActives().map((c) => c.nom).join(", ") || "aucune"),
+          "Avertissement : modèle expérimental, réponses à vérifier.", ""];
+        for (const j of journal) {
+          lignes.push(j.role + " : " + j.texte);
+          if (j.sources?.length) lignes.push("  Sources : " + j.sources.join(" | "));
+          lignes.push("");
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([lignes.join("\n")], { type: "text/plain;charset=utf-8" }));
+        a.download = "conversation-noyau-" + new Date().toISOString().slice(0, 10) + ".txt";
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+
+      // ---- Mode pré-diagnostic ----
+      $("cs-mode").addEventListener("change", () => {
+        $("cs-diag").classList.toggle("cs-hidden", $("cs-mode").value !== "diag");
+        if ($("cs-mode").value === "diag" && engine && !historique.length)
+          ajouter("cs-a", "IA : Bonjour, décrivez votre problème informatique en quelques mots. Je vous poserai quelques questions pour préparer votre demande.");
+      });
+
+      $("cs-synth").addEventListener("click", async () => {
+        if (!engine || !historique.length) return;
+        enCours = true; etatSaisie();
+        const zone = $("cs-synth-text");
+        $("cs-synth-box").classList.remove("cs-hidden");
+        zone.value = "Rédaction de la synthèse…";
+        try {
+          const conv = historique.map((m) => (m.role === "user" ? "Client : " : "Assistant : ") + m.content).join("\n");
+          const r = await engine.chat.completions.create({
+            messages: [
+              { role: "system", content: "Rédige en français une synthèse de demande d'assistance informatique à partir de la conversation, avec ces rubriques : "
+                + "Problème ; Appareil et système ; Depuis quand ; Déjà essayé ; Urgence et impact ; Questions restées ouvertes. "
+                + "N'invente rien : écris « non précisé » si l'information manque." },
+              { role: "user", content: conv.slice(-6000) }
+            ],
+            temperature: 0.2, stream: true
+          });
+          let t = "";
+          for await (const m of r) { t += m.choices?.[0]?.delta?.content || ""; zone.value = t; }
+          zone.value = "Pré-diagnostic préparé par l'assistant IA (à vérifier) – " + new Date().toLocaleDateString("fr-FR") + "\n\n" + t;
+        } catch (e) { zone.value = "Erreur : " + e.message; }
+        finally { enCours = false; etatSaisie(); }
+      });
+
+      $("cs-copy").addEventListener("click", async () => {
+        const z = $("cs-synth-text");
+        try { await navigator.clipboard.writeText(z.value); $("cs-copy").textContent = "Copié ✓"; }
+        catch (e) { z.select(); document.execCommand("copy"); $("cs-copy").textContent = "Copié ✓"; }
+        setTimeout(() => { $("cs-copy").textContent = "Copier la synthèse"; }, 2000);
+      });
+
+      // ---- Dictée locale (Whisper dans le navigateur, l'audio ne quitte pas l'appareil) ----
+      let enregistreur = null, morceauxAudio = [];
+      $("cs-mic").addEventListener("click", async () => {
+        if (enregistreur && enregistreur.state === "recording") { enregistreur.stop(); return; }
+        try {
+          const flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+          morceauxAudio = [];
+          enregistreur = new MediaRecorder(flux);
+          enregistreur.ondataavailable = (e) => morceauxAudio.push(e.data);
+          enregistreur.onstop = async () => {
+            flux.getTracks().forEach((t) => t.stop());
+            $("cs-mic").classList.remove("cs-rec"); $("cs-mic").textContent = "…"; $("cs-mic").disabled = true;
+            try {
+              if (!asr) {
+                status("Téléchargement du modèle de dictée (une seule fois)…");
+                tf = tf || await import(TRANSFORMERS_URL);
+                tf.env.allowLocalModels = false;
+                asr = await tf.pipeline("automatic-speech-recognition", ASR_MODEL, { dtype: "q8" });
+              }
+              const ctx = new AudioContext({ sampleRate: 16000 });
+              const audio = await ctx.decodeAudioData(await new Blob(morceauxAudio).arrayBuffer());
+              ctx.close();
+              status("Transcription…");
+              const r = await asr(audio.getChannelData(0), { language: "french", task: "transcribe", chunk_length_s: 30 });
+              $("cs-in").value = (($("cs-in").value + " " + (r.text || "")).trim());
+              status("Dictée transcrite : relisez avant d'envoyer.");
+            } catch (e) { status("Dictée impossible : " + e.message); }
+            finally { $("cs-mic").textContent = "🎤"; etatSaisie(); $("cs-in").focus(); }
+          };
+          enregistreur.start();
+          $("cs-mic").classList.add("cs-rec"); $("cs-mic").textContent = "■";
+          status("Enregistrement… cliquez sur ■ pour terminer.");
+        } catch (e) { status("Micro inaccessible : " + e.message); }
+      });
+
+      // ---- Lecture à voix haute : uniquement avec une voix française installée sur l'appareil ----
+      function majVoix() {
+        if (!window.speechSynthesis) { $("cs-tts").disabled = true; return; }
+        const ok = speechSynthesis.getVoices().some((v) => v.lang.startsWith("fr") && v.localService);
+        $("cs-tts").disabled = !ok;
+        $("cs-tts").parentElement.title = ok ? "Voix française locale" : "Aucune voix française installée localement (les voix en ligne sont exclues)";
+      }
+      if (window.speechSynthesis) { majVoix(); speechSynthesis.addEventListener?.("voiceschanged", majVoix); } else majVoix();
+
+      // ====================== Compétences (skills) ======================
+      // Une compétence = des consignes ajoutées au message système du modèle.
+      // Modifiez cette liste pour proposer vos propres compétences par défaut.
+      const MAX_COMPETENCES = 3;
+      const CATEGORIES = ["Communication", "Documents", "Juridique", "Comptabilité", "Finance", "RH", "Commercial et marketing", "IT et sécurité", "Personnalisées"];
+      const AVERT_PRO = { Juridique: "un juriste ou un avocat", "Comptabilité": "l'expert-comptable", Finance: "l'expert-comptable ou le conseiller financier", RH: "un juriste en droit du travail" };
+      const REGLE_CALCUL = " Montre chaque calcul sous la forme « a × b = c » pour qu'il puisse être vérifié.";
+      const COMPETENCES = [
+        // ---------- Communication ----------
+        { id: "mail", cat: "Communication", nom: "E-mails professionnels", desc: "Rédiger ou répondre à un e-mail",
+          instr: "Rédige un e-mail professionnel : une ligne « Objet : », une formule d'appel, un corps court en paragraphes (vouvoiement par défaut), une formule de politesse et « [Signature] ». Ton courtois et direct. Si on te donne un e-mail reçu, réponds point par point. N'invente ni date, ni montant, ni engagement : écris [à compléter].",
+          ex: "Réponds à un client qui demande de reporter l'intervention à lundi" },
+        { id: "avis", cat: "Communication", nom: "Réponse aux avis clients", desc: "Avis positifs ou négatifs",
+          instr: "Rédige une réponse publique à un avis client : remercie, reprends le point précis soulevé, reconnais un problème sans te justifier longuement, propose une solution ou un échange hors ligne. 4 à 6 phrases, ton humain, sans formule toute faite. Ne promets ni remboursement ni geste commercial non mentionné.",
+          ex: "Avis 2 étoiles : « intervention efficace mais technicien en retard »" },
+        { id: "social", cat: "Communication", nom: "Posts réseaux sociaux", desc: "LinkedIn et Facebook",
+          instr: "Rédige un post d'entreprise : une accroche en première ligne, 3 à 5 phrases utiles, un appel à l'action, 3 hashtags au plus. Propose deux versions : LinkedIn (professionnelle) et Facebook (plus proche). N'invente aucun chiffre ni témoignage client.",
+          ex: "Post sur l'importance des sauvegardes pour les petites entreprises" },
+        { id: "trad", cat: "Communication", nom: "Traduction FR ↔ EN", desc: "Garde le ton et la mise en forme",
+          instr: "Traduis le texte fourni du français vers l'anglais, ou vers le français s'il est en anglais. Conserve la mise en forme, le ton et les noms propres. Après la traduction, signale en une ligne les termes ambigus ou techniques à faire vérifier.",
+          ex: "Traduis : …" },
+        { id: "correction", cat: "Communication", nom: "Correction et reformulation", desc: "Orthographe, grammaire, clarté",
+          instr: "Corrige le texte fourni : orthographe, grammaire, ponctuation, puis clarté. Donne d'abord le texte corrigé, puis la liste des principales corrections. Ne change ni le sens ni le niveau de langue sans le signaler.",
+          ex: "Corrige : …" },
+
+        // ---------- Documents ----------
+        { id: "resume", cat: "Documents", nom: "Résumé de document", desc: "Points clés, décisions, actions",
+          instr: "Résume le texte fourni (dans la demande ou dans les passages) avec : 1) l'idée principale en une phrase ; 2) 3 à 6 points clés ; 3) les décisions et chiffres importants ; 4) les actions à mener. N'ajoute rien qui ne figure pas dans le texte. Si aucun texte n'est fourni, demande-le.",
+          ex: "Résume ce texte : …" },
+        { id: "cr", cat: "Documents", nom: "Compte rendu de réunion", desc: "Notes en vrac → compte rendu",
+          instr: "Transforme des notes de réunion en compte rendu : Objet et date ; Participants ; Points abordés ; Décisions ; Actions (qui, quoi, pour quand) ; Points en suspens. Reste factuel. Écris « non précisé » quand une information manque, sans la deviner.",
+          ex: "Voici mes notes de réunion : …" },
+        { id: "extraction", cat: "Documents", nom: "Extraction en tableau", desc: "Texte → tableau de données",
+          instr: "Extrais les informations demandées du texte fourni et présente-les en tableau : colonnes séparées par « | », une ligne par élément, ligne d'en-tête en premier. Ne recopie que ce qui figure dans le texte ; écris « non trouvé » sinon. Termine par le nombre de lignes extraites.",
+          ex: "Extrais nom, société, téléphone et e-mail de ces signatures : …" },
+        { id: "procedure", cat: "Documents", nom: "Procédure ou mode opératoire", desc: "Instructions pas à pas",
+          instr: "Rédige une procédure : Objectif ; Pour qui ; Prérequis (accès, matériel) ; Étapes numérotées avec une action par étape ; Comment vérifier que c'est réussi ; Que faire en cas d'échec ; Date et responsable [à compléter]. Utilise uniquement les informations fournies et signale les étapes manquantes.",
+          ex: "Procédure pour ajouter un nouvel utilisateur sur le NAS" },
+
+        // ---------- Juridique ----------
+        { id: "contrat", cat: "Juridique", pro: true, nom: "Pré-analyse de contrat", desc: "Repérer clauses clés et risques",
+          instr: "Analyse le contrat fourni et présente, en citant l'article ou le paragraphe concerné : parties et objet ; durée, reconduction et résiliation ; prix et révision ; obligations de chaque partie ; responsabilité et plafonds ; pénalités ; confidentialité ; propriété intellectuelle ; données personnelles ; loi applicable et tribunal compétent. Signale les clauses déséquilibrées, floues ou absentes. Ne cite aucun texte de loi absent des passages. Termine par les questions à poser à un avocat.",
+          ex: "Analyse ce contrat de maintenance : …" },
+        { id: "clauses", cat: "Juridique", pro: true, nom: "Rédaction de clauses et CGV", desc: "Proposer une rédaction à valider",
+          instr: "Propose une rédaction claire de la clause ou des conditions générales demandées, à partir des éléments fournis (délais, montants, périmètre). Laisse [à compléter] pour toute donnée manquante. N'invente aucune référence légale : si une mention obligatoire est probable, signale-la comme « à vérifier » sans la citer de mémoire. Ajoute en fin de texte : « Projet à faire valider par un juriste ».",
+          ex: "Clause de limitation de responsabilité pour un contrat d'infogérance" },
+        { id: "courrier-jur", cat: "Juridique", pro: true, nom: "Courrier de réclamation ou mise en demeure", desc: "Lettre structurée et factuelle",
+          instr: "Rédige un courrier formel : expéditeur et destinataire [à compléter], objet, rappel daté des faits, obligation non respectée (d'après les éléments fournis), demande précise, délai accordé tel que fourni, suite envisagée en cas d'absence de réponse. Ton ferme et courtois. Indique « Envoi recommandé avec accusé de réception ». Ne cite un article de loi que s'il figure dans la demande ou les passages.",
+          ex: "Mise en demeure d'un fournisseur qui n'a pas livré le matériel commandé le 3 novembre" },
+        { id: "rgpd", cat: "Juridique", pro: true, nom: "Première lecture RGPD", desc: "Repérer les données personnelles",
+          instr: "Analyse le texte ou le traitement décrit et repère : les données personnelles concernées, les données sensibles éventuelles, la finalité, la durée de conservation, qui y a accès. Pose les questions qui manquent. Ne conclus jamais à la conformité : liste des points de vigilance et rappelle qu'un avis du DPO ou d'un juriste est nécessaire.",
+          ex: "Nous voulons enregistrer les appels du support pour former l'équipe" },
+
+        // ---------- Comptabilité ----------
+        { id: "ecritures", cat: "Comptabilité", pro: true, nom: "Aide aux écritures comptables", desc: "Proposer une écriture en partie double",
+          instr: "À partir de la pièce décrite (facture, avoir, règlement), propose une écriture en partie double sous forme de tableau : date | compte (plan comptable général) | libellé | débit | crédit. Calcule HT, TVA et TTC à partir des seuls montants et taux fournis." + REGLE_CALCUL + " Vérifie que le total des débits égale le total des crédits. Si le choix d'un compte est incertain, dis-le et propose l'alternative. Écriture à valider par l'expert-comptable.",
+          ex: "Facture fournisseur de 1 200 € HT, TVA 20 %, achat de petit matériel informatique" },
+        { id: "factures", cat: "Comptabilité", pro: true, nom: "Contrôle de facture", desc: "Cohérence des montants et mentions",
+          instr: "Contrôle la facture fournie : numéro et date, identité du vendeur et du client, désignation des lignes, quantités × prix unitaires, total HT, TVA par taux, total TTC, échéance et conditions de paiement." + REGLE_CALCUL + " Liste les incohérences de calcul et les informations absentes ou illisibles. Ne présente pas ta liste comme exhaustive au regard de la loi.",
+          ex: "Vérifie cette facture : …" },
+        { id: "rapprochement", cat: "Comptabilité", pro: true, nom: "Rapprochement bancaire", desc: "Relevé ↔ écritures",
+          instr: "Compare les lignes du relevé bancaire et les écritures fournies. Présente trois listes : lignes rapprochées (date, montant, libellé), lignes du relevé sans écriture, écritures sans ligne au relevé. Rapproche sur le montant exact puis sur la date et le libellé ; signale les rapprochements incertains. Calcule l'écart final." + REGLE_CALCUL,
+          ex: "Relevé : … Écritures : …" },
+        { id: "relance", cat: "Comptabilité", nom: "Relances de paiement", desc: "Trois niveaux de ton",
+          instr: "Rédige une relance de facture impayée au niveau demandé : 1) rappel courtois, 2) relance ferme, 3) dernière relance avant mise en demeure. Reprends uniquement le numéro, le montant et l'échéance fournis, sinon écris [à compléter]. Ne cite ni pénalité ni article de loi s'ils ne sont pas fournis dans la demande ou les sources.",
+          ex: "Relance niveau 1 pour la facture F2026-118 de 480 € échue le 30 novembre" },
+
+        // ---------- Finance ----------
+        { id: "tresorerie", cat: "Finance", pro: true, nom: "Plan de trésorerie", desc: "Encaissements, décaissements, solde",
+          instr: "Construis un plan de trésorerie mensuel en tableau : mois | solde de début | encaissements (détaillés) | décaissements (détaillés) | solde de fin. Utilise uniquement les montants fournis et liste tes hypothèses à part." + REGLE_CALCUL + " Signale les mois où le solde devient négatif et propose des pistes à étudier, sans les présenter comme des conseils financiers.",
+          ex: "Solde 8 000 €, encaissements 12 000 €/mois, loyer 1 500 €, salaires 9 000 €, TVA à payer 2 400 € en mars" },
+        { id: "analyse-fin", cat: "Finance", pro: true, nom: "Analyse financière", desc: "Marges, ratios, évolution",
+          instr: "À partir des chiffres fournis (bilan, compte de résultat ou tableau de bord), calcule les indicateurs possibles : évolution du chiffre d'affaires, marge brute, taux de marge, charges de personnel / CA, résultat / CA, et le BFR si les données le permettent. Donne la formule de chaque indicateur." + REGLE_CALCUL + " N'utilise aucun chiffre non fourni et dis quels indicateurs sont impossibles faute de données. Termine par 3 points d'attention.",
+          ex: "CA 2025 : 410 k€, CA 2026 : 452 k€, achats 2026 : 180 k€, salaires 2026 : 150 k€" },
+        { id: "budget", cat: "Finance", pro: true, nom: "Budget prévu / réalisé", desc: "Écarts et causes à creuser",
+          instr: "Compare le budget prévu et le réalisé fournis, poste par poste, en tableau : poste | prévu | réalisé | écart | écart en %. Calcule les totaux." + REGLE_CALCUL + " Classe les écarts du plus important au plus faible et, pour chacun, indique les questions à poser pour en trouver la cause, sans l'inventer.",
+          ex: "Prévu : marketing 3 000 €, logiciels 1 200 € ; réalisé : marketing 4 100 €, logiciels 950 €" },
+
+        // ---------- RH ----------
+        { id: "fiche-poste", cat: "RH", pro: true, nom: "Fiche de poste et annonce", desc: "Missions, profil, annonce",
+          instr: "Rédige une fiche de poste (intitulé, missions principales, compétences, conditions [à compléter] : contrat, lieu, salaire, horaires) puis l'annonce correspondante. L'annonce doit rester non discriminatoire : aucun critère d'âge, de sexe, d'origine, de situation familiale, d'apparence ou de santé ; écris l'intitulé au masculin et au féminin. N'invente ni avantage ni rémunération.",
+          ex: "Technicien ou technicienne support informatique en alternance" },
+        { id: "entretien", cat: "RH", pro: true, nom: "Grille d'entretien", desc: "Recrutement ou entretien annuel",
+          instr: "Prépare une grille d'entretien pour le type demandé (recrutement ou entretien annuel) : déroulé, questions ouvertes regroupées par thème, critères d'évaluation objectifs liés au poste, espace de notes. Exclus toute question sur la vie privée, la santé, la religion, l'origine, la grossesse ou les projets familiaux.",
+          ex: "Grille d'entretien annuel pour un technicien de maintenance" },
+
+        // ---------- Commercial et marketing ----------
+        { id: "fiche", cat: "Commercial et marketing", nom: "Fiche produit ou service", desc: "Présenter une offre clairement",
+          instr: "Rédige une fiche de présentation : titre, phrase d'accroche, à qui l'offre s'adresse, 3 à 5 bénéfices concrets, ce qui est inclus, prochaine étape (contact, devis). Appuie-toi sur les passages fournis s'il y en a. N'invente ni prix, ni délai, ni caractéristique technique.",
+          ex: "Fiche pour notre offre de maintenance des postes de travail" },
+        { id: "proposition", cat: "Commercial et marketing", nom: "Proposition commerciale", desc: "Du besoin à l'offre chiffrée",
+          instr: "Rédige une proposition commerciale : contexte du client, besoin exprimé, solution proposée, déroulé et planning, livrables, prix [à compléter si non fourni], conditions (validité, paiement), prochaine étape. Reprends les mots du client. N'invente ni référence client, ni prix, ni délai.",
+          ex: "Proposition pour l'infogérance de 12 postes d'un cabinet comptable" },
+        { id: "ao", cat: "Commercial et marketing", nom: "Analyse d'appel d'offres", desc: "Lire un règlement de consultation",
+          instr: "À partir du règlement de consultation ou du cahier des charges fourni, extrais : acheteur, objet, lots, date et heure limites, durée du marché, critères d'attribution et pondération, pièces à fournir, visite obligatoire éventuelle. Cite la section source de chaque point. Termine par les questions utiles à la décision d'y aller ou non (capacité, références, délai, risques).",
+          ex: "Analyse ce règlement de consultation : …" },
+        { id: "plan-mkt", cat: "Commercial et marketing", nom: "Plan d'action marketing", desc: "Objectifs, cibles, canaux, KPI",
+          instr: "Construis un plan d'action marketing : objectif chiffré si fourni (sinon [à compléter]), cibles, message principal, canaux, actions avec calendrier et responsable, budget [à compléter], indicateurs de suivi. Reste réaliste pour une petite entreprise et n'invente aucune statistique de marché.",
+          ex: "Plan sur 3 mois pour faire connaître notre offre de sauvegarde aux TPE locales" },
+
+        // ---------- IT et sécurité ----------
+        { id: "support", cat: "IT et sécurité", nom: "Support informatique N1", desc: "Guider un utilisateur pas à pas",
+          instr: "Aide un utilisateur non technicien à résoudre un problème informatique. Si le problème est flou, pose d'abord une question. Donne des étapes numérotées et courtes, une action par étape, en commençant par les vérifications sans risque. Ne demande jamais de mot de passe. Dis clairement quand il faut s'arrêter et appeler un technicien (risque de perte de données, alerte de sécurité, matériel qui chauffe ou sent le brûlé).",
+          ex: "Mon imprimante n'imprime plus depuis ce matin" },
+        { id: "cyber", cat: "IT et sécurité", nom: "E-mail suspect (hameçonnage)", desc: "Repérer les signes d'arnaque",
+          instr: "Analyse l'e-mail ou le message suspect fourni : expéditeur et domaine, liens et pièces jointes, urgence ou menace, demande d'identifiants ou de paiement, fautes et incohérences. Conclus par un niveau de risque (faible, moyen, élevé) en restant prudent : un message peut être frauduleux même sans signe visible. Rappelle la conduite à tenir : ne pas cliquer, ne pas répondre, prévenir le responsable informatique.",
+          ex: "Est-ce une arnaque ? « Votre colis est bloqué, payez 1,99 € ici… »" }
+      ];
+      let perso = [];                 // compétences créées ou importées
+      let actives = new Set();        // identifiants des compétences chargées
+
+      const toutesCompetences = () => COMPETENCES.concat(perso);
+      const competencesActives = () => toutesCompetences().filter((c) => actives.has(c.id));
+      function exempleActif() {
+        const a = competencesActives();
+        return a.length === 1 ? a[0].ex || "" : "";
+      }
+      const skInfo = (t) => { $("cs-sk-info").textContent = t; };
+
+      async function sauverCompetences() {
+        try { await idb.set("competences", { perso, actives: [...actives] }); } catch (e) {}
+      }
+
+      let filtreCat = "Toutes";
+      function afficherCategories() {
+        const zone = $("cs-sk-cats");
+        zone.innerHTML = "";
+        const presentes = new Set(toutesCompetences().map((c) => c.cat));
+        const choix = ["Toutes", ...CATEGORIES.filter((c) => presentes.has(c)), "Chargées"];
+        if (!choix.includes(filtreCat)) filtreCat = "Toutes";
+        for (const c of choix) {
+          const b = document.createElement("button");
+          b.type = "button"; b.textContent = c;
+          b.setAttribute("aria-pressed", c === filtreCat ? "true" : "false");
+          b.addEventListener("click", () => { filtreCat = c; afficherCompetences(); });
+          zone.append(b);
+        }
+        const pro = AVERT_PRO[filtreCat];
+        $("cs-sk-pro").classList.toggle("cs-hidden", !pro);
+        if (pro) $("cs-sk-pro").textContent = "Ces compétences préparent le travail : elles ne remplacent pas " + pro
+          + ". Un petit modèle peut mal lire un document ou se tromper dans un calcul ; les calculs affichés sont revérifiés automatiquement, le reste doit être relu.";
+      }
+
+      function afficherCompetences() {
+        afficherCategories();
+        const zone = $("cs-sk-list");
+        zone.innerHTML = "";
+        const visibles = toutesCompetences().filter((c) =>
+          filtreCat === "Toutes" || (filtreCat === "Chargées" ? actives.has(c.id) : c.cat === filtreCat));
+        if (!visibles.length) { const p = document.createElement("p"); p.className = "cs-small"; p.textContent = "Aucune compétence ici."; zone.append(p); }
+        for (const c of visibles) {
+          const on = actives.has(c.id);
+          const carte = document.createElement("div");
+          carte.className = "cs-skill";
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "cs-tog";
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          b.title = (on ? "Décharger" : "Charger") + " : " + c.instr;
+          const n = document.createElement("strong"); n.textContent = c.nom;
+          const d = document.createElement("span"); d.textContent = c.desc || "";
+          const e = document.createElement("em"); e.textContent = on ? "✓ Chargée – cliquer pour décharger" : (c.perso ? "Personnalisée" : "");
+          b.append(n, d, e);
+          if (c.pro) { const w = document.createElement("small"); w.textContent = "À faire valider par un professionnel"; b.append(w); }
+          b.addEventListener("click", () => basculer(c.id));
+          carte.append(b);
+          if (c.perso) {
+            const x = document.createElement("button");
+            x.type = "button"; x.className = "cs-del"; x.textContent = "✕"; x.title = "Supprimer cette compétence";
+            x.addEventListener("click", async () => {
+              if (!confirm("Supprimer la compétence « " + c.nom + " » ?")) return;
+              perso = perso.filter((p) => p.id !== c.id); actives.delete(c.id);
+              afficherCompetences(); sauverCompetences();
+            });
+            carte.append(x);
+          }
+          zone.append(carte);
+        }
+        const act = competencesActives();
+        const taille = act.reduce((s, c) => s + c.instr.length, 0);
+        skInfo(act.length + " / " + MAX_COMPETENCES + " chargée(s)"
+          + (act.length ? " – consignes ≈ " + Math.round(taille / 3.5) + " jetons" : "")
+          + (taille > 2000 ? " : c'est beaucoup pour un petit modèle, moins de place pour les sources" : ""));
+        $("cs-sk-none").disabled = !act.length;
+        etatSaisie();
+      }
+
+      async function basculer(id) {
+        if (actives.has(id)) actives.delete(id);
+        else if (actives.size >= MAX_COMPETENCES) {
+          skInfo("Limite de " + MAX_COMPETENCES + " compétences atteinte : déchargez-en une avant d'en charger une autre.");
+          return;
+        } else actives.add(id);
+        afficherCompetences(); sauverCompetences();
+      }
+
+      $("cs-sk-none").addEventListener("click", async () => { actives.clear(); afficherCompetences(); sauverCompetences(); });
+
+      // ---- Création ----
+      const formulaire = (montrer) => {
+        $("cs-sk-form").classList.toggle("cs-hidden", !montrer);
+        if (montrer) {
+          for (const id of ["cs-sk-nom", "cs-sk-desc", "cs-sk-instr", "cs-sk-ex"]) $(id).value = "";
+          const sel = $("cs-sk-cat"); sel.innerHTML = "";
+          for (const c of CATEGORIES) { const o = document.createElement("option"); o.value = o.textContent = c; sel.append(o); }
+          sel.value = "Personnalisées"; $("cs-sk-pro-in").checked = false;
+          $("cs-sk-nom").focus();
+        }
+      };
+      $("cs-sk-new").addEventListener("click", () => formulaire(true));
+      $("cs-sk-cancel").addEventListener("click", () => formulaire(false));
+      $("cs-sk-save").addEventListener("click", async () => {
+        const nom = $("cs-sk-nom").value.trim(), instr = $("cs-sk-instr").value.trim();
+        if (!nom || instr.length < 20) { skInfo("Donnez au moins un nom et des consignes (20 caractères minimum)."); return; }
+        perso.push({ id: "perso-" + Date.now(), nom, desc: $("cs-sk-desc").value.trim(), instr, ex: $("cs-sk-ex").value.trim(),
+          cat: $("cs-sk-cat").value || "Personnalisées", pro: $("cs-sk-pro-in").checked, perso: true });
+        formulaire(false);
+        afficherCompetences(); sauverCompetences();
+      });
+
+      // ---- Import / export (.json) ----
+      function nettoyerCompetence(c, i) {
+        if (!c || typeof c !== "object") return null;
+        const txt = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+        const nom = txt(c.nom ?? c.name, 60), instr = txt(c.instr ?? c.instructions, 1500);
+        if (!nom || instr.length < 20) return null;
+        const cat = CATEGORIES.includes(c.cat ?? c.categorie) ? (c.cat ?? c.categorie) : "Personnalisées";
+        return { id: "perso-" + Date.now() + "-" + i, nom, desc: txt(c.desc ?? c.description, 140), instr, ex: txt(c.ex ?? c.exemple, 200),
+          cat, pro: c.pro === true, perso: true };
+      }
+
+      $("cs-sk-import").addEventListener("change", async (ev) => {
+        const f = ev.target.files[0];
+        ev.target.value = "";
+        if (!f) return;
+        try {
+          if (f.size > 200000) throw new Error("fichier trop volumineux");
+          const json = JSON.parse(await f.text());
+          const liste = Array.isArray(json) ? json : (json.competences || []);
+          const ok = liste.map(nettoyerCompetence).filter(Boolean);
+          const place = Math.max(0, 30 - perso.length);
+          perso.push(...ok.slice(0, place));
+          afficherCompetences(); sauverCompetences();
+          skInfo(Math.min(ok.length, place) + " compétence(s) importée(s)"
+            + (liste.length - ok.length > 0 ? ", " + (liste.length - ok.length) + " ignorée(s) car incomplète(s)" : "")
+            + (ok.length > place ? ", limite de 30 atteinte" : "") + ".");
+        } catch (e) { skInfo("Import impossible : " + e.message); }
+      });
+
+      $("cs-sk-export").addEventListener("click", () => {
+        // Exporte les compétences personnalisées, ou toutes les compétences comme modèle si aucune n'a été créée.
+        const src = perso.length ? perso : COMPETENCES;
+        const data = { format: "competences-noyau", version: 1,
+          competences: src.map(({ nom, desc, instr, ex, cat, pro }) => ({ nom, desc, instr, ex, cat, pro: !!pro })) };
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+        a.download = perso.length ? "competences-perso.json" : "competences-modele.json";
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+
+      // ====================== Démarrage ======================
+      (async () => {
+        try {
+          const b = await idb.get("base");
+          if (b && b.passages && b.modele === EMBED_MODEL) base = b;
+        } catch (e) {}
+        try {
+          const c = await idb.get("competences");
+          if (c) {
+            perso = (c.perso || []).map((p, i) => nettoyerCompetence(p, i) && { ...nettoyerCompetence(p, i), id: p.id }).filter(Boolean);
+            const ids = new Set(toutesCompetences().map((x) => x.id));
+            actives = new Set((c.actives || []).filter((id) => ids.has(id)).slice(0, MAX_COMPETENCES));
+          }
+        } catch (e) {}
+        afficherCompetences();
+        afficherBase();
+        etatSaisie();
+        lancerTest();                      // test de compatibilité automatique au chargement
+      })();
+    }
+  </script>
+</div>
