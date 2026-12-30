@@ -1,0 +1,22 @@
+<div class="cs-outil-github">
+<p class="cs-etat">Chargement de CAPTAIN-LocalLLM…</p>
+<script>
+(function(){
+  var bloc=document.querySelector('.cs-outil-github');
+  if(!bloc || bloc.dataset.pret)return;
+  bloc.dataset.pret='1';
+  // Version précise du dépôt et son empreinte : tout autre contenu est refusé par le navigateur
+  var version='def8d430b063d481719aca886a5a55ad7a1d7ddf';
+  var empreinte='sha256-igKzTT5Cn4bB4rra9oPjtBv4tFTjoeVL1+IO4+OSgkU=';
+  fetch('https://raw.githubusercontent.com/CaptainSoluce/CAPTAIN-LocalLLM/'+version+'/outil.html',{integrity:empreinte,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.text();
+  }).then(function(code){
+    bloc.replaceChildren(document.createRange().createContextualFragment(code));
+  }).catch(function(){
+    var p=bloc.querySelector('.cs-etat');
+    if(p)p.textContent="CAPTAIN-LocalLLM n'a pas pu être chargé. Vérifiez votre connexion, puis rechargez la page.";
+  });
+})();
+</script>
+</div>
