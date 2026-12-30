@@ -326,7 +326,7 @@
         $("cs-verdict").style.color = "var(--cs-mut)";
         $("cs-verdict").textContent = "Vérification automatique en cours…";
         $("cs-test").disabled = true; $("cs-load").disabled = true;
-        let bloquant = false, alertes = 0;
+        let bloquant = false, alertes = 0, refus = 0;
 
         const creerLigne = (etat, titre, detail, aide) => {
           const li = document.createElement("li");
@@ -341,7 +341,7 @@
         const ligne = (etat, titre, detail, aide) => {
           ul.append(creerLigne(etat, titre, detail));
           if (etat !== "ok") pb.append(creerLigne(etat, titre, detail, aide));
-          if (etat === "ko") bloquant = true;
+          if (etat === "ko") { bloquant = true; refus++; }
           if (etat === "warn") alertes++;
         };
 
@@ -438,7 +438,15 @@
         remplirModeles(reco);
 
         const choisi = $("cs-model").selectedOptions[0];
-        if (bloquant) {
+        // Seul obstacle : un navigateur qui ne donne pas accès à la carte graphique (Firefox, Safari…).
+        // Ce n'est pas une panne : on invite à changer de navigateur, sans liste d'erreurs.
+        const autreNavigateur = refus === 1 && window.isSecureContext && !adapter && !/Chrome\//.test(navigator.userAgent);
+        if (autreNavigateur) {
+          $("cs-verdict").style.color = "var(--cs-acc)";
+          $("cs-verdict").textContent = "Pour utiliser cet outil, ouvrez cette page dans Chrome ou Edge, sur un ordinateur. "
+            + "L'IA fonctionne avec la carte graphique, à laquelle le navigateur que vous utilisez ne donne pas accès.";
+          pb.innerHTML = "";
+        } else if (bloquant) {
           $("cs-verdict").style.color = "var(--cs-ko)";
           $("cs-verdict").textContent = "✗ Le noyau ne peut pas fonctionner sur cet appareil en l'état. Voici ce qu'il faut corriger :";
         } else if (alertes) {
@@ -450,7 +458,7 @@
         }
         pb.classList.toggle("cs-hidden", !pb.children.length);
         $("cs-load").disabled = bloquant;
-        if (!engine) status(bloquant ? "Chargement impossible tant que les points en rouge ne sont pas corrigés." : "Prêt. Vous pouvez charger le modèle.");
+        if (!engine) status(autreNavigateur ? "Le chargement d'un modèle sera possible dans Chrome ou Edge." : bloquant ? "Chargement impossible tant que les points en rouge ne sont pas corrigés." : "Prêt. Vous pouvez charger le modèle.");
         $("cs-test").disabled = false;
         testOK = !bloquant;
         return testOK;
