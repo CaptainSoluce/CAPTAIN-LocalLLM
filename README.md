@@ -21,4 +21,9 @@ Les questions et les documents restent sur l’appareil. Les bibliothèques (Web
 
 Auteur : Vincent Pleux. © 2026 Vincent Pleux et CAPTAIN SOLUCE. Code sous licence [PolyForm Noncommercial 1.0.0](LICENSE) : vous pouvez l'utiliser, le modifier et le partager à des fins non commerciales, en conservant la mention « Required Notice » du fichier `LICENSE`. L'usage commercial demande un accord : voir [USAGE-COMMERCIAL.md](USAGE-COMMERCIAL.md).
 
-Les bibliothèques (WebLLM, Transformers.js, PDF.js, Mammoth) et les modèles chargés depuis des services extérieurs gardent leurs propres licences.
+Cet outil s'appuie sur le travail de ces auteurs, dont les composants gardent leurs licences :
+
+- bibliothèques : WebLLM de MLC AI, Transformers.js de Hugging Face, PDF.js de Mozilla, Mammoth de Michael Williamson ;
+- modèles : SmolLM2 de Hugging Face, Qwen 2.5 d'Alibaba Cloud, Llama 3.2 de Meta (Built with Llama), Gemma 4 de Google, multilingual-e5-small de Liang Wang et ses coauteurs, Whisper d'OpenAI.
+
+Liens et licences : [LICENCES-TIERS.md](LICENCES-TIERS.md). Qwen 2.5 3B est réservé à un usage non commercial.
