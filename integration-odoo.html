@@ -6,8 +6,8 @@
   if(!bloc || bloc.dataset.pret)return;
   bloc.dataset.pret='1';
   // Version précise du dépôt et son empreinte : tout autre contenu est refusé par le navigateur
-  var version='204fbb91f07e8e620285e24bb303823a5b31dba7';
-  var empreinte='sha256-t7TQf/iPQ7JzMQ4P/yn83oslR7/tmXcdf9R+WX3oea8=';
+  var version='d079f538fbce77a0196c659c646e2816c4e56c9a';
+  var empreinte='sha256-Vrue/A4SgsfFB7hWluQZuRPjSY17TiNFtSRgLpLSiMs=';
   fetch('https://raw.githubusercontent.com/CaptainSoluce/CAPTAIN-LocalLLM/'+version+'/outil.html',{integrity:empreinte,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){
     if(!r.ok)throw new Error('HTTP '+r.status);
     return r.text();
